@@ -1,0 +1,70 @@
+{
+  "1": {
+    "class_type": "T8_IndexTTS25_ModelLoader",
+    "inputs": {
+      "model_name": "IndexTTS-2.5",
+      "device": "auto",
+      "precision": "auto",
+      "acceleration_mode": "off",
+      "use_cuda_kernel": false,
+      "release_after_run": false,
+      "recycle_after_runs": 20,
+      "verify_hashes": false,
+      "custom_model_path": "",
+      "reference_device": "auto",
+      "reuse_spk_cond_for_emo": false,
+      "persistent_reference_cache": true,
+      "download_missing": false,
+      "accept_model_license": false
+    }
+  },
+  "2": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "voice_reference.wav"
+    }
+  },
+  "3": {
+    "class_type": "T8_IndexTTS25_Generate",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "speaker_audio": [
+        "2",
+        0
+      ],
+      "text": "模型每完成二十次推理后自动安全重载；状态节点还会报告参考条件缓存命中率。",
+      "language": "ZH",
+      "duration_factor": 1.0,
+      "target_duration_mode": "off",
+      "target_duration_seconds": 0.0,
+      "postprocess_preset": "off",
+      "postprocess_strength": 1.0,
+      "seed": 20260826,
+      "quality_retry_count": 0,
+      "quality_asr_backend": "auto",
+      "quality_asr_model": "base",
+      "quality_asr_device": "auto",
+      "quality_threshold": 0.82
+    }
+  },
+  "4": {
+    "class_type": "T8_IndexTTS25_MemoryControl",
+    "inputs": {
+      "action": "reference_cache_status",
+      "idle_seconds": 300.0
+    }
+  },
+  "5": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "audio": [
+        "3",
+        0
+      ],
+      "filename_prefix": "IndexTTS25_T8/memory_control"
+    }
+  }
+}

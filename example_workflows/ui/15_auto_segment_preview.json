@@ -1,0 +1,801 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "T8_IndexTTS25_ModelLoader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        390,
+        365
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        },
+        {
+          "name": "precision",
+          "type": "COMBO",
+          "widget": {
+            "name": "precision"
+          },
+          "link": null
+        },
+        {
+          "name": "acceleration_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "acceleration_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "use_cuda_kernel",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_cuda_kernel"
+          },
+          "link": null
+        },
+        {
+          "name": "release_after_run",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "release_after_run"
+          },
+          "link": null
+        },
+        {
+          "name": "recycle_after_runs",
+          "type": "INT",
+          "widget": {
+            "name": "recycle_after_runs"
+          },
+          "link": null
+        },
+        {
+          "name": "verify_hashes",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "verify_hashes"
+          },
+          "link": null
+        },
+        {
+          "name": "reference_device",
+          "type": "COMBO",
+          "widget": {
+            "name": "reference_device"
+          },
+          "link": null
+        },
+        {
+          "name": "reuse_spk_cond_for_emo",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "reuse_spk_cond_for_emo"
+          },
+          "link": null
+        },
+        {
+          "name": "persistent_reference_cache",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "persistent_reference_cache"
+          },
+          "link": null
+        },
+        {
+          "name": "download_missing",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "download_missing"
+          },
+          "link": null
+        },
+        {
+          "name": "accept_model_license",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "accept_model_license"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_model_path",
+          "type": "STRING",
+          "widget": {
+            "name": "custom_model_path"
+          },
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "T8_INDEXTTS25_MODEL",
+          "links": [
+            1,
+            4
+          ]
+        },
+        {
+          "name": "model_info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "T8_IndexTTS25_ModelLoader",
+        "cnr_id": "comfyui-indextts25-t8",
+        "ver": "0.23.1"
+      },
+      "widgets_values": [
+        "IndexTTS-2.5",
+        "auto",
+        "auto",
+        "off",
+        false,
+        false,
+        0,
+        false,
+        "auto",
+        false,
+        true,
+        false,
+        false,
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadAudio",
+      "pos": [
+        0,
+        340
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "voice_reference.wav"
+      ],
+      "title": "音色参考音频"
+    },
+    {
+      "id": 3,
+      "type": "T8_IndexTTS25_SamplingConfig",
+      "pos": [
+        420,
+        300
+      ],
+      "size": [
+        390,
+        760
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "do_sample",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "do_sample"
+          },
+          "link": null
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temperature"
+          },
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "widget": {
+            "name": "top_p"
+          },
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "widget": {
+            "name": "top_k"
+          },
+          "link": null
+        },
+        {
+          "name": "num_beams",
+          "type": "INT",
+          "widget": {
+            "name": "num_beams"
+          },
+          "link": null
+        },
+        {
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "widget": {
+            "name": "repetition_penalty"
+          },
+          "link": null
+        },
+        {
+          "name": "length_penalty",
+          "type": "FLOAT",
+          "widget": {
+            "name": "length_penalty"
+          },
+          "link": null
+        },
+        {
+          "name": "max_mel_tokens",
+          "type": "INT",
+          "widget": {
+            "name": "max_mel_tokens"
+          },
+          "link": null
+        },
+        {
+          "name": "diffusion_steps",
+          "type": "INT",
+          "widget": {
+            "name": "diffusion_steps"
+          },
+          "link": null
+        },
+        {
+          "name": "inference_cfg_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "inference_cfg_rate"
+          },
+          "link": null
+        },
+        {
+          "name": "cfm_temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfm_temperature"
+          },
+          "link": null
+        },
+        {
+          "name": "segmentation_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "segmentation_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "max_text_tokens_per_segment",
+          "type": "INT",
+          "widget": {
+            "name": "max_text_tokens_per_segment"
+          },
+          "link": null
+        },
+        {
+          "name": "segment_silence_ms",
+          "type": "INT",
+          "widget": {
+            "name": "segment_silence_ms"
+          },
+          "link": null
+        },
+        {
+          "name": "pause_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "pause_preset"
+          },
+          "link": null
+        },
+        {
+          "name": "comma_pause_ms",
+          "type": "INT",
+          "widget": {
+            "name": "comma_pause_ms"
+          },
+          "link": null
+        },
+        {
+          "name": "sentence_pause_ms",
+          "type": "INT",
+          "widget": {
+            "name": "sentence_pause_ms"
+          },
+          "link": null
+        },
+        {
+          "name": "paragraph_pause_ms",
+          "type": "INT",
+          "widget": {
+            "name": "paragraph_pause_ms"
+          },
+          "link": null
+        },
+        {
+          "name": "text_normalization",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "text_normalization"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sampling",
+          "type": "T8_INDEXTTS25_SAMPLING",
+          "links": [
+            2,
+            6
+          ]
+        },
+        {
+          "name": "sampling_info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "T8_IndexTTS25_SamplingConfig",
+        "cnr_id": "comfyui-indextts25-t8",
+        "ver": "0.23.1"
+      },
+      "widgets_values": [
+        false,
+        0.8,
+        0.8,
+        30,
+        3,
+        10.0,
+        0.0,
+        1500,
+        25,
+        0.7,
+        1.0,
+        "auto",
+        120,
+        200,
+        "off",
+        100,
+        300,
+        600,
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "type": "T8_IndexTTS25_TextPreview",
+      "pos": [
+        840,
+        0
+      ],
+      "size": [
+        460,
+        300
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "T8_INDEXTTS25_MODEL",
+          "link": 1
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        },
+        {
+          "name": "language",
+          "type": "COMBO",
+          "widget": {
+            "name": "language"
+          },
+          "link": null
+        },
+        {
+          "name": "sampling",
+          "type": "T8_INDEXTTS25_SAMPLING",
+          "link": 2,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "plan_json",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "T8_IndexTTS25_TextPreview",
+        "cnr_id": "comfyui-indextts25-t8",
+        "ver": "0.23.1"
+      },
+      "widgets_values": [
+        "This is a deliberately longer English paragraph used to demonstrate language-aware automatic segmentation. The preview node shows every token segment before synthesis and protects the GPT acceleration path when a risky long-text cache pattern is detected.",
+        "EN"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "T8_IndexTTS25_Generate",
+      "pos": [
+        1360,
+        80
+      ],
+      "size": [
+        470,
+        560
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "T8_INDEXTTS25_MODEL",
+          "link": 4
+        },
+        {
+          "name": "speaker_audio",
+          "type": "AUDIO",
+          "link": 5
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 3
+        },
+        {
+          "name": "language",
+          "type": "COMBO",
+          "widget": {
+            "name": "language"
+          },
+          "link": null
+        },
+        {
+          "name": "duration_factor",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration_factor"
+          },
+          "link": null
+        },
+        {
+          "name": "target_duration_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "target_duration_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "target_duration_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_duration_seconds"
+          },
+          "link": null
+        },
+        {
+          "name": "postprocess_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "postprocess_preset"
+          },
+          "link": null
+        },
+        {
+          "name": "postprocess_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "postprocess_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "quality_retry_count",
+          "type": "INT",
+          "widget": {
+            "name": "quality_retry_count"
+          },
+          "link": null
+        },
+        {
+          "name": "quality_asr_backend",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality_asr_backend"
+          },
+          "link": null
+        },
+        {
+          "name": "quality_asr_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality_asr_model"
+          },
+          "link": null
+        },
+        {
+          "name": "quality_asr_device",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality_asr_device"
+          },
+          "link": null
+        },
+        {
+          "name": "quality_threshold",
+          "type": "FLOAT",
+          "widget": {
+            "name": "quality_threshold"
+          },
+          "link": null
+        },
+        {
+          "name": "emotion",
+          "type": "T8_INDEXTTS25_EMOTION",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "sampling",
+          "type": "T8_INDEXTTS25_SAMPLING",
+          "link": 6,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "generation_info",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "all_candidates",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "T8_IndexTTS25_Generate",
+        "cnr_id": "comfyui-indextts25-t8",
+        "ver": "0.23.1"
+      },
+      "widgets_values": [
+        "This is a deliberately longer English paragraph used to demonstrate language-aware automatic segmentation. The preview node shows every token segment before synthesis and protects the GPT acceleration path when a risky long-text cache pattern is detected.",
+        "EN",
+        1.0,
+        "off",
+        0.0,
+        "off",
+        1.0,
+        20260822,
+        "fixed",
+        0,
+        "auto",
+        "base",
+        "auto",
+        0.82
+      ]
+    },
+    {
+      "id": 6,
+      "type": "SaveAudio",
+      "pos": [
+        1900,
+        240
+      ],
+      "size": [
+        320,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 7
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveAudio",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "IndexTTS25_T8/auto_segment"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "T8_INDEXTTS25_MODEL"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      3,
+      "T8_INDEXTTS25_SAMPLING"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      2,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      0,
+      5,
+      0,
+      "T8_INDEXTTS25_MODEL"
+    ],
+    [
+      5,
+      2,
+      0,
+      5,
+      1,
+      "AUDIO"
+    ],
+    [
+      6,
+      3,
+      0,
+      5,
+      16,
+      "T8_INDEXTTS25_SAMPLING"
+    ],
+    [
+      7,
+      5,
+      0,
+      6,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "15 英文自动分段与预览 · B站：T8star-Aix",
+      "bounding": [
+        -40,
+        -60,
+        2300,
+        1140
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        80,
+        60
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-indextts25-t8-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui-indextts25-t8 with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "0.23.2"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-indextts25-t8-offline"
+Upstream = "https://github.com/T8mars/comfyui-indextts25-t8.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui-indextts25-t8 (Offline)"
+Icon = ""
