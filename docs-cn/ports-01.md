@@ -1,4 +1,4 @@
-# comfyui-indextts25-t8 · 接线图册
+# IndexTTS 2.5 T8 · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `T8_IndexTTS25_ASRProofread`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 ASR 自动校对 · T8star-Aix"]
-    A["audio · AUDIO<br/>expected_text · STRING<br/>language · COMBO<br/>backend · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["识别文本 · STRING<br/>是否通过 · BOOLEAN<br/>相似度 · FLOAT<br/>词级时间戳 JSON · STRING<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 ASR 自动校对 · T8star-Aix · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,17 +45,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_AudioCppGenerate`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 audio.cpp 实验生成 · T8star-Aix"]
-    A["executable_path · STRING<br/>gguf_model_path · STRING<br/>speaker_audio · AUDIO<br/>text · STRING<br/>另有 4 项"] -->|必填| N
-    B["emotion · T8_INDEXTTS25_EMOTION"] -->|可选| N
-    N -->|输出| Z["audio.cpp 生成音频 · AUDIO<br/>实验后端报告 JSON · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 audio.cpp 实验生成 · T8star-Aix · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -85,15 +67,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_MergeVoiceEmotions`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 Merge Voice Emotions · T8star-Aix"]
-    A["voices · COMFY_AUTOGROW_V3"] -->|必填| N
-    N -->|输出| Z["角色音色 / 情感库 · T8_INDEXTTS25_ROLE_LIBRARY<br/>角色与情感列表 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 Merge Voice Emotions · T8star-Aix · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,15 +81,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_DialogueEmotionSuggest`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 上下文逐句情感建议 · T8star-Aix"]
-    A["model · T8_INDEXTTS25_MODEL<br/>dialogue_script · T8_INDEXTTS25_DIALOGUE_SCRIPT<br/>context_window · INT<br/>overwrite_existing · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["带建议的台词脚本 · T8_INDEXTTS25_DIALOGUE_SCRIPT<br/>可编辑建议 JSON · STRING<br/>分析摘要 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 上下文逐句情感建议 · T8star-Aix · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -133,15 +99,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_AudioPostProcess`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 人声后处理 · T8star-Aix"]
-    A["audio · AUDIO<br/>preset · COMBO<br/>strength · FLOAT<br/>target_peak_db · FLOAT"] -->|必填| N
-    N -->|输出| Z["处理后音频 · AUDIO<br/>后处理报告 JSON · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 人声后处理 · T8star-Aix · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -158,17 +116,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_TextPreview`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 分段与停顿预览 · T8star-Aix"]
-    A["model · T8_INDEXTTS25_MODEL<br/>text · STRING<br/>language · COMBO"] -->|必填| N
-    B["sampling · T8_INDEXTTS25_SAMPLING"] -->|可选| N
-    N -->|输出| Z["原样文本 · STRING<br/>分段与停顿预览 JSON · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 分段与停顿预览 · T8star-Aix · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,15 +133,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_ReferenceQuality`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 参考音频质量检测 · T8star-Aix"]
-    A["audio · AUDIO<br/>auto_prepare · BOOLEAN<br/>maximum_seconds · FLOAT<br/>silence_padding_ms · INT"] -->|必填| N
-    N -->|输出| Z["检测/优化后的参考音频 · AUDIO<br/>质量报告 JSON · STRING<br/>参考音频波形 · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 参考音频质量检测 · T8star-Aix · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,15 +151,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_Pronunciation`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 发音控制 · T8star-Aix"]
-    A["text · STRING<br/>language · COMBO<br/>dictionary · STRING<br/>strict · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["发音标注文本 · STRING<br/>替换/校验报告 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 发音控制 · T8star-Aix · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -236,15 +168,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_TimelineEditor`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 可视化时间轴编辑 · T8star-Aix"]
-    A["dialogue_script · T8_INDEXTTS25_DIALOGUE_SCRIPT<br/>timeline_edits_json · STRING"] -->|必填| N
-    N -->|输出| Z["编辑后的台词脚本 · T8_INDEXTTS25_DIALOGUE_SCRIPT<br/>时间轴预览 JSON · STRING<br/>可视化时间轴 · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 可视化时间轴编辑 · T8star-Aix · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -260,17 +184,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_DialogueGenerate`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 多角色 / SRT 生成 · T8star-Aix"]
-    A["model · T8_INDEXTTS25_MODEL<br/>role_library · T8_INDEXTTS25_ROLE_LIBRARY<br/>dialogue_script · T8_INDEXTTS25_DIALOGUE_SCRIPT<br/>seed · INT<br/>另有 16 项"] -->|必填| N
-    B["sampling · T8_INDEXTTS25_SAMPLING"] -->|可选| N
-    N -->|输出| Z["合并音频 · AUDIO<br/>逐句音频 · AUDIO<br/>生成报告 JSON · STRING<br/>自动回写 SRT · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 多角色 / SRT 生成 · T8star-Aix · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

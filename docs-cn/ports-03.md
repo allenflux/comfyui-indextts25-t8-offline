@@ -1,4 +1,4 @@
-# comfyui-indextts25-t8 · 接线图册
+# IndexTTS 2.5 T8 · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)
 
@@ -14,17 +14,7 @@
 
 工作流标识 `T8_IndexTTS25_VoiceProfile`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 角色音色 · T8star-Aix"]
-    A["role_name · STRING<br/>speaker_audio · AUDIO<br/>language · COMBO"] -->|必填| N
-    B["emotion · T8_INDEXTTS25_EMOTION"] -->|可选| N
-    N -->|输出| Z["角色音色 · T8_INDEXTTS25_VOICE<br/>音色信息 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 角色音色 · T8star-Aix · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -41,17 +31,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_Generate`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 语音生成 · T8star-Aix"]
-    A["model · T8_INDEXTTS25_MODEL<br/>speaker_audio · AUDIO<br/>text · STRING<br/>language · COMBO<br/>另有 11 项"] -->|必填| N
-    B["whole_text · BOOLEAN<br/>stream_return · BOOLEAN<br/>emotion · T8_INDEXTTS25_EMOTION<br/>sampling · T8_INDEXTTS25_SAMPLING"] -->|可选| N
-    N -->|输出| Z["生成音频 · AUDIO<br/>生成信息 · STRING<br/>全部候选音频 · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 语音生成 · T8star-Aix · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,15 +64,7 @@ flowchart LR
 
 工作流标识 `T8_IndexTTS25_SamplingConfig`　·　菜单 `T8star-Aix/Audio/IndexTTS 2.5`
 
-```mermaid
-flowchart LR
-    N["IndexTTS 2.5 采样设置 · T8star-Aix"]
-    A["do_sample · BOOLEAN<br/>temperature · FLOAT<br/>top_p · FLOAT<br/>top_k · INT<br/>另有 15 项"] -->|必填| N
-    N -->|输出| Z["采样设置 · T8_INDEXTTS25_SAMPLING<br/>采样信息 · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IndexTTS 2.5 采样设置 · T8star-Aix · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
