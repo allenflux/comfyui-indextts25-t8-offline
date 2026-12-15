@@ -1,66 +1,74 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="IndexTTS 2.5 T8 · 按角色分配音色和情绪并合成对白"></h1>
+# IndexTTS 2.5 T8
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/144-parse-dialogue.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 IndexTTS 2.5 制作多角色配音。先整理对白脚本，为角色分配音色和情绪，再合成语音并用语音识别结果校对台词。
+## 简介
 
-## 使用示例
+用 IndexTTS 2.5 制作多角色配音。
 
-![整理多角色对白 → 分配音色与情绪 → 合成各角色语音 → 对照识别文本校对台词](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 按角色管理音色，支持脚本默认角色和语言
+- 按 SRT 时间段调整台词时长，可设置毫秒级容差
+- 同时导出整轨、逐句音频和带时间戳的校对报告
+
+<a name="catalog"></a>
+
+[查看全部 23 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>为多角色对白配音并校对</summary>
+
+先按角色拆分对白，为每个角色指定音色，再逐句调整情绪。合成后将录音转成文字，与原稿对照，找出漏读或读错的台词。
+
+相关节点　[IndexTTS 2.5 批量台词 / SRT · T8star-Aix](docs-cn/ports-02.md#node-14) · [IndexTTS 2.5 角色音色 / 情感合并 · T8star-Aix](docs-cn/ports-02.md#node-20) · [IndexTTS 2.5 多角色 / SRT 生成 · T8star-Aix](docs-cn/ports-01.md#node-10) · [IndexTTS 2.5 ASR 自动校对 · T8star-Aix](docs-cn/ports-01.md#node-1)
+
+![为多角色对白配音并校对](docs-cn/art/workflow.svg)
+
+![IndexTTS 2.5 批量台词 / SRT · T8star-Aix 接线图](docs-cn/art/node-014.svg)
+
+</details>
+
+<details>
+<summary>解析双语旁白</summary>
+
+按 `batch` 格式解析两行旁白，每行分别标注角色、台词、语言和时长系数。
+
+示例节点　[IndexTTS 2.5 批量台词 / SRT · T8star-Aix](docs-cn/ports-02.md#node-14)
+
+![解析双语旁白](docs-cn/art/node-014.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[解析双语旁白 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/144-parse-dialogue.json)
+
+预览文本应包含 `第二行`。
+
+[对比同一句话的三种语速 · JSON](example_workflows/ui/02_speed_comparison.json) · [用 SRT 字幕合成多角色对白 · JSON](example_workflows/ui/13_srt_multi_role.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **0.23.5**　·　**23** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-indextts25-t8-offline@0.23.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **IndexTTS 2.5 ASR 自动校对 · T8star-Aix**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `IndexTTS 2.5 多角色 / SRT 生成 · T8star-Aix`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [IndexTTS 2.5 ASR 自动校对 · T8star-Aix](docs-cn/ports-01.md#node-1) | `T8_IndexTTS25_ASRProofread` | 7 / 0 | `STRING` · `BOOLEAN` · `FLOAT` … |
-| [IndexTTS 2.5 audio.cpp 实验生成 · T8star-Aix](docs-cn/ports-01.md#node-2) | `T8_IndexTTS25_AudioCppGenerate` | 8 / 1 | `AUDIO` · `STRING` |
-| [IndexTTS 2.5 Merge Voice Emotions · T8star-Aix](docs-cn/ports-01.md#node-3) | `T8_IndexTTS25_MergeVoiceEmotions` | 1 / 0 | `T8_INDEXTTS25_ROLE_LIBRARY` · `STRING` |
-| [IndexTTS 2.5 上下文逐句情感建议 · T8star-Aix](docs-cn/ports-01.md#node-4) | `T8_IndexTTS25_DialogueEmotionSuggest` | 4 / 0 | `T8_INDEXTTS25_DIALOGUE_SCRIPT` · `STRING` |
-| [IndexTTS 2.5 人声后处理 · T8star-Aix](docs-cn/ports-01.md#node-5) | `T8_IndexTTS25_AudioPostProcess` | 4 / 0 | `AUDIO` · `STRING` |
-| [IndexTTS 2.5 分段与停顿预览 · T8star-Aix](docs-cn/ports-01.md#node-6) | `T8_IndexTTS25_TextPreview` | 3 / 1 | `STRING` |
-| [IndexTTS 2.5 参考音频质量检测 · T8star-Aix](docs-cn/ports-01.md#node-7) | `T8_IndexTTS25_ReferenceQuality` | 4 / 0 | `AUDIO` · `STRING` · `IMAGE` |
-| [IndexTTS 2.5 发音控制 · T8star-Aix](docs-cn/ports-01.md#node-8) | `T8_IndexTTS25_Pronunciation` | 4 / 0 | `STRING` |
-| [IndexTTS 2.5 可视化时间轴编辑 · T8star-Aix](docs-cn/ports-01.md#node-9) | `T8_IndexTTS25_TimelineEditor` | 2 / 0 | `T8_INDEXTTS25_DIALOGUE_SCRIPT` · `STRING` · `IMAGE` |
-| [IndexTTS 2.5 多角色 / SRT 生成 · T8star-Aix](docs-cn/ports-01.md#node-10) | `T8_IndexTTS25_DialogueGenerate` | 20 / 1 | `AUDIO` · `STRING` |
-| [IndexTTS 2.5 字幕自动回写 · T8star-Aix](docs-cn/ports-02.md#node-11) | `T8_IndexTTS25_SubtitleRewrite` | 5 / 0 | `STRING` |
-| [IndexTTS 2.5 已保存音色 · T8star-Aix](docs-cn/ports-02.md#node-12) | `T8_IndexTTS25_SavedVoice` | 4 / 0 | `T8_INDEXTTS25_VOICE` · `STRING` |
-| [IndexTTS 2.5 情感控制 · T8star-Aix](docs-cn/ports-02.md#node-13) | `T8_IndexTTS25_EmotionControl` | 1 / 0 | `T8_INDEXTTS25_EMOTION` · `STRING` |
-| [IndexTTS 2.5 批量台词 / SRT · T8star-Aix](docs-cn/ports-02.md#node-14) | `T8_IndexTTS25_DialogueScript` | 4 / 0 | `T8_INDEXTTS25_DIALOGUE_SCRIPT` · `STRING` |
-| [IndexTTS 2.5 检查更新 · T8star-Aix](docs-cn/ports-02.md#node-15) | `T8_IndexTTS25_UpdateCheck` | 2 / 0 | `STRING` |
-| [IndexTTS 2.5 模型、显存与参考缓存管理 · T8star-Aix](docs-cn/ports-02.md#node-16) | `T8_IndexTTS25_MemoryControl` | 2 / 0 | `STRING` |
-| [IndexTTS 2.5 模型加载器 · T8star-Aix](docs-cn/ports-02.md#node-17) | `T8_IndexTTS25_ModelLoader` | 13 / 1 | `T8_INDEXTTS25_MODEL` · `STRING` |
-| [IndexTTS 2.5 环境与可选加速 · T8star-Aix](docs-cn/ports-02.md#node-18) | `T8_IndexTTS25_Environment` | 1 / 0 | `STRING` |
-| [IndexTTS 2.5 真实性能基准 · T8star-Aix](docs-cn/ports-02.md#node-19) | `T8_IndexTTS25_RuntimeBenchmark` | 8 / 2 | `AUDIO` · `STRING` |
-| [IndexTTS 2.5 角色音色 / 情感合并 · T8star-Aix](docs-cn/ports-02.md#node-20) | `T8_IndexTTS25_RoleLibrary` | 1 / 0 | `T8_INDEXTTS25_ROLE_LIBRARY` · `STRING` |
-| [IndexTTS 2.5 角色音色 · T8star-Aix](docs-cn/ports-03.md#node-21) | `T8_IndexTTS25_VoiceProfile` | 3 / 1 | `T8_INDEXTTS25_VOICE` · `STRING` |
-| [IndexTTS 2.5 语音生成 · T8star-Aix](docs-cn/ports-03.md#node-22) | `T8_IndexTTS25_Generate` | 15 / 4 | `AUDIO` · `STRING` |
-| [IndexTTS 2.5 采样设置 · T8star-Aix](docs-cn/ports-03.md#node-23) | `T8_IndexTTS25_SamplingConfig` | 19 / 0 | `T8_INDEXTTS25_SAMPLING` · `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
